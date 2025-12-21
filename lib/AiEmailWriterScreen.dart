@@ -25,29 +25,32 @@ class AiEmailWriterScreen extends StatelessWidget {
                     ),
                   ),
                   Container(
-                    padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFF3E0),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: Colors.orange),
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(25),
+                      border: Border.all(color: Colors.grey.shade300, width: 1.5),
                     ),
                     child: Row(
-                      children: const [
-                        Icon(Icons.workspace_premium,
-                            size: 16, color: Colors.orange),
-                        SizedBox(width: 4),
-                        Text(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Image.asset(
+                          'assets/images/gopro.png', // Replace with your crown icon path
+                          width: 20,
+                          height: 20,
+                        ),
+                        const SizedBox(width: 8),
+                        const Text(
                           "Go Pro",
                           style: TextStyle(
-                            color: Colors.orange,
+                            color: Colors.black,
                             fontWeight: FontWeight.w600,
+                            fontSize: 15,
                           ),
                         ),
                       ],
                     ),
-                  )
-                ],
+                  )                ],
               ),
 
               const SizedBox(height: 16),
@@ -115,14 +118,14 @@ class AiEmailWriterScreen extends StatelessWidget {
                   children: [
                     /// Title with Icon
                     Row(
-                      children: const [
-                        Icon(
-                          Icons.tune,
-                          size: 18,
-                          color: Colors.blue,
+                      children: [
+                        Image.asset(
+                          'assets/images/Textpref.png',
+                          width: 25,
+                          height: 25,
                         ),
-                        SizedBox(width: 6),
-                        Text(
+                        const SizedBox(width: 6),
+                        const Text(
                           "Text Preference",
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
@@ -137,15 +140,15 @@ class AiEmailWriterScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         _preferenceChip(
-                          icon: Icons.language,
+                          iconPath: 'assets/images/uk.png',
                           text: "English",
                         ),
                         _preferenceChip(
-                          icon: Icons.speed,
+                          iconPath: 'assets/images/medium.png',
                           text: "Medium",
                         ),
                         _preferenceChip(
-                          icon: Icons.business_center,
+                          iconPath: 'assets/images/formal.png',
                           text: "Formal",
                         ),
                       ],
@@ -153,7 +156,6 @@ class AiEmailWriterScreen extends StatelessWidget {
                   ],
                 ),
               ),
-
               const Spacer(),
 
               /// Submit Button
@@ -172,6 +174,7 @@ class AiEmailWriterScreen extends StatelessWidget {
                     "Submit",
                     style: TextStyle(
                       fontSize: 16,
+                      color: Colors.white,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -210,30 +213,33 @@ class AiEmailWriterScreen extends StatelessWidget {
   }
 
   /// Preference Chip with Icon + Text
-  Widget _preferenceChip({
-    required IconData icon,
-    required String text,
-  }) {
+  Widget _preferenceChip({required String iconPath, required String text}) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFFF1F3F6),
-        borderRadius: BorderRadius.circular(20),
+        color: Colors.grey.shade100,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.grey.shade300),
       ),
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            icon,
-            size: 16,
-            color: Colors.blueGrey,
+          Image.asset(
+            iconPath,
+            width: 16,
+            height: 16,
           ),
           const SizedBox(width: 6),
           Text(
             text,
-            style: const TextStyle(fontSize: 13),
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ],
       ),
     );
   }
+
 }
